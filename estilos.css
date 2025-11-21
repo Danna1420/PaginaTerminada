@@ -1,0 +1,365 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f9f9f9;
+  color: #333;
+}
+
+header {
+  background: #0275d8;
+  color: white;
+  padding: 1em;
+  text-align: center;
+}
+
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+nav ul li {
+  display: inline;
+  margin: 0 15px;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+main {
+  padding: 20px;
+}
+
+/* 📌 Contenedor principal (mitad carrusel - mitad imagen) */
+.contenedor-principal {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+/* ========================= */
+/* 🎡 Carrusel */
+.carrusel {
+  position: relative;
+  flex: 1;
+  height: 400px; /* puedes usar 50vh si quieres responsivo */
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Contenedor de imágenes en fila */
+.carrusel-imagenes {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+  height: 100%;
+  width: 100%;
+}
+
+/* Cada imagen ocupa todo el ancho del carrusel */
+.carrusel-imagenes img {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Ajusta sin deformar */
+  border-radius: 10px;
+}
+
+/* Botones del carrusel */
+.carrusel button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  border: none;
+  color: white;
+  font-size: 24px;
+  padding: 10px;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.carrusel .prev { left: 10px; }
+.carrusel .next { right: 10px; }
+
+.carrusel button:hover {
+  background: rgba(0,0,0,0.8);
+}
+
+/* ========================= */
+/* 📷 Imagen de la derecha */
+.galeria {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  max-width: 90%;
+  height: 600px; /* igual al carrusel para equilibrio */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* mantiene proporción */
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* ========================= */
+/* 📖 Texto debajo */
+.descripcion {
+  margin-top: 30px;
+  font-size: 18px;
+  text-align: center;
+}
+
+/* ========================= */
+/* 📱 Responsivo */
+@media (max-width: 900px) {
+  .contenedor-principal {
+    flex-direction: column;
+  }
+
+  .carrusel,
+  .card {
+    width: 100%;
+    height: 300px;
+  }
+}
+
+/* 🔹 Estilo para el título principal */
+header h1 {
+  font-size: 3rem; /* tamaño grande (puedes subir a 4rem si quieres más) */
+  margin: 0;
+  padding: 0.5em 0;
+}
+
+header h1 {
+  font-size: 3.5rem;
+  font-weight: bold;
+  letter-spacing: 2px; /* separa un poco las letras */
+  text-transform: uppercase; /* lo pone en mayúsculas */
+}
+/* Elimina márgenes del body */
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+/* El contenedor de la imagen ocupa toda la pantalla */
+.pantalla-completa {
+  width: 100%;
+  height: 100vh; /* 100% de la altura de la ventana */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Imagen ajustada */
+.pantalla-completa img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* mantiene proporción sin recortar */
+}
+
+.pantalla-completa {
+  width: 100%;
+  min-height: calc(100vh - 120px); /* Resta espacio del header */
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* 👈 coloca el contenido arriba */
+  padding: 40px;
+  box-sizing: border-box;
+}
+
+.texto-centro {
+  max-width: 900px;
+  text-align: center;
+}
+
+.texto-centro h2 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  color: #0275d8;
+}
+
+.texto-centro p {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+/* Limitamos los estilos SOLO a esta página de imágenes */
+body.pagina-imagenes {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+
+
+/* Contenido principal de esta página */
+body.pagina-imagenes main {
+  padding: 50px;
+}
+
+/* Distribución de imágenes */
+body.pagina-imagenes .imagenes-superior {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px;
+}
+
+body.pagina-imagenes .imagenes-inferior {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px;
+}
+
+body.pagina-imagenes .imagen-centro {
+  margin: 20px 0;
+}
+
+body.pagina-imagenes img {
+  width: 600px;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+}
+
+/* Aplica SOLO en la página recursos.html */
+body.pagina-recursos main {
+  padding: 20px;
+}
+
+/* Contenedor de las 2 imágenes */
+body.pagina-recursos .imagenes-superior {
+  display: flex;
+  justify-content: space-between; /* 👈 una a la izq y otra a la der */
+  align-items: center;
+  margin: 20px;
+}
+
+/* Estilos de las imágenes */
+body.pagina-recursos .imagenes-superior img {
+  width: 800px;   /* ajusta tamaño */
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+}
+
+* Aplica SOLO en esta página */
+body.pagina-recursos2 main {
+  padding: 20px;
+}
+
+/* Contenedor de las 2 imágenes */
+body.pagina-recursos2 .imagenes-superior {
+  display: flex;
+  justify-content: space-between; /* 👈 una a la izq y otra a la der */
+  align-items: center;
+  margin: 20px;
+}
+
+/* Estilos de las imágenes */
+body.pagina-recursos2 .imagenes-superior img {
+  width: 800px;   /* ajusta tamaño según necesites */
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+}
+
+/* 📱 Responsivo: en pantallas pequeñas se apilan */
+@media (max-width: 768px) {
+  body.pagina-recursos2 .imagenes-superior {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  body.pagina-recursos2 .imagenes-superior img {
+    width: 90%; /* más flexible en móvil */
+  }
+}
+.indicaciones-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 20px;
+}
+
+.imagen-indicaciones img {
+    width: 700px;   /* Ajusta el tamaño */
+    height: auto;
+    border-radius: 10px;
+}
+
+.texto-indicaciones {
+    flex: 1;                /* Ocupa el espacio disponible */
+    font-size: 30px;
+    line-height: 1.5;
+}
+.pagina-imagenes .imagen-centro {
+    display: flex;
+    justify-content: center;
+    margin: 30px 0;
+}
+
+.pagina-imagenes .imagen-centro img {
+    width: 60%;         /* ✔ Ajusta el tamaño */
+    max-width: 500px;   /* ✔ Tamaño máximo opcional */
+    border-radius: 12px; /* ✔ Bordes redondeados (editable) */
+    box-shadow: 0 0 10px rgba(0,0,0,0.3); /* ✔ Sombra suave */
+}
+.pagina-recursos .imagen-medio {
+    display: flex;
+    justify-content: center;   /* ✔ Centra horizontalmente */
+    margin: 30px 0;            /* ✔ Espacio arriba/abajo (puedes cambiarlo) */
+}
+
+/* Imagen del medio editable */
+.pagina-recursos .imagen-medio img {
+    width: 60%;        /* ✔ Ajusta el tamaño aquí */
+    max-width: 600px;  /* ✔ Tamaño máximo opcional */
+    height: auto;      /* ✔ Mantiene proporción */
+    border-radius: 10px; /* ✔ Bordes redondeados opcionales */
+}
+.pagina-recursos2 .imagenes-fila {
+    display: flex;
+    justify-content: center;   /* ✔ Centra todo */
+    gap: 20px;                  /* ✔ Espacio entre imágenes */
+    margin-top: 20px;
+}
+
+/* Estilo individual de las imágenes */
+.pagina-recursos2 .imagenes-fila img {
+    width: 1000%;         /* ✔ Ajusta tamaño de las 3 imágenes */
+    max-width: 600px;   /* ✔ Limita su crecimiento */
+    border-radius: 10px; /* ✔ Bordes redondeados */
+    height: auto;
+}
+.imagenes-f3 {
+    display: flex;
+    justify-content: center;  /* Centra las imágenes en la fila */
+    align-items: center;
+    gap: 20px;                /* Espacio entre imágenes */
+    margin-top: 20px;
+}
+
+/* Tamaño editable */
+.imagenes-f3 img {
+    width: 30%;          /* ✔ Cambia el tamaño aquí */
+    max-width: 800px;    /* ✔ Limita su tamaño */
+    height: auto;
+    border-radius: 10px; /* Opcional */
+}
